@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LEET 5분 복습 랩</title>
+  <meta name="description" content="인강 직후 5분, 집안일로 도망치기 전에 끝내는 언어이해·추리논증 게임형 복습 앱" />
+  <meta property="og:title" content="LEET 5분 복습 랩" />
+  <meta property="og:description" content="인강 직후 딱 3문제! 언어이해 문단 구조화 + 추리논증 명제·법조문·미니 논리퀴즈" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --content: #f1f3f8;
+      --border: #e2e6f0;
+      --card-border: #e8ecf4;
+      --fg: #141824;
+      --muted: #5d667b;
+      --placeholder: #9099ad;
+      --primary: #4f46e5;
+      --primary-fg: #ffffff;
+      --secondary: #eef0f7;
+      --secondary-fg: #252c3f;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --shadow: 0 2px 10px rgba(20, 24, 36, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f121a;
+      --card: #171b26;
+      --content: #1e2433;
+      --border: #2a3145;
+      --card-border: #252c3e;
+      --fg: #edf0f7;
+      --muted: #9aa4bc;
+      --placeholder: #6f7991;
+      --primary: #818cf8;
+      --primary-fg: #0f121a;
+      --secondary: #242b3d;
+      --secondary-fg: #e2e7f4;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+
+    /* Tints */
+    .tint-primary { background: color-mix(in srgb, var(--primary) 13%, transparent); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 13%, transparent); border-color: color-mix(in srgb, var(--success) 42%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 14%, transparent); border-color: color-mix(in srgb, var(--warning) 42%, transparent); }
+    .tint-error { background: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 42%, transparent); }
+
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+    .text-muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    h1 { margin: 4px 0 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 4px 0 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    p { margin: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      min-height: 36px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-warning {
+      color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+    }
+    .btn-icon {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: var(--content);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Timer Box */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .timer-box { width: auto; }
+      .container { padding: 24px 20px 56px; }
+      .card { padding: 22px; }
+    }
+    .timer-num { font-size: 20px; font-weight: 800; line-height: 1.2; }
+
+    /* Progress Bar */
+    .divider-top { border-top: 1px solid var(--card-border); padding-top: 12px; }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .tab-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Filter Pills */
+    .pill-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Sentence & Choice Cards */
+    .sub-box {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .num-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .role-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-left: 32px;
+    }
+    @media (max-width: 480px) {
+      .role-chips { padding-left: 0; }
+    }
+    .role-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .role-chip.right {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+    .role-chip.wrong {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+    .role-chip.hint-right {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 50%, transparent);
+    }
+
+    .ox-btn {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      min-width: 72px;
+    }
+    .ox-btn.right { background: var(--success); color: #fff; border-color: var(--success); }
+    .ox-btn.wrong { background: var(--error); color: #fff; border-color: var(--error); }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .choice-btn:hover { border-color: var(--primary); }
+    .choice-btn.dim { opacity: 0.65; }
+
+    /* Chore Grid */
+    .chore-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .chore-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .chore-btn {
+      text-align: left;
+      padding: 13px;
+      border-radius: 13px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--fg);
+    }
+    .chore-btn:hover { border-color: var(--primary); }
+
+    /* Inputs */
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .input-row { flex-direction: row; }
+    }
+    select, input[type="text"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+    }
+    input[type="text"] { flex: 1; min-width: 0; }
+    input[type="text"]::placeholder { color: var(--placeholder); }
+
+    .memo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card stack-md">
+      <div class="row-between" style="align-items: flex-start;">
+        <div class="stack-sm" style="gap: 4px; flex: 1; min-width: 220px;">
+          <div class="row">
+            <span class="badge tint-primary text-primary">인강 직후 5분 복습</span>
+            <span id="streak-badge" class="badge tint-warning text-warning">연속 정답 0콤보</span>
+            <button id="theme-toggle" class="btn-icon" aria-label="테마 전환">🌙 다크</button>
+          </div>
+          <h1>LEET 5분 복습 랩</h1>
+          <p class="text-xs text-muted">인강 끄자마자 집안일로 도망치기 전, 딱 3문제만 게임처럼 풀고 쉬기</p>
+        </div>
+
+        <div class="timer-box">
+          <div>
+            <div class="text-xs text-muted">복습 타이머</div>
+            <div id="timer-display" class="timer-num mono">05:00</div>
+          </div>
+          <div class="row" style="gap: 6px;">
+            <button id="timer-toggle" class="btn btn-primary">시작</button>
+            <button id="timer-reset" class="btn">초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-top stack-sm" style="gap: 6px;">
+        <div class="row-between text-xs">
+          <span id="reward-label" class="text-muted">오늘 복습 미션: <strong style="color:var(--fg)">0 / 3</strong> 완료 시 '죄책감 없는 15분 집안일 타임' 해금</span>
+          <span id="score-summary" class="mono text-muted">정답 0 · 오답 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="reward-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tab-strip" role="tablist">
+      <button data-tab="verbal" class="tab-btn active">1. 언어이해 · 문단 구조화</button>
+      <button data-tab="logic" class="tab-btn">2. 추리논증 · 명제/법조문/퀴즈</button>
+      <button data-tab="review" class="tab-btn">3. 오답노트 &amp; 1줄 복습 <span id="wrong-count-pill" class="badge tint-error text-error" style="margin-left:4px; padding:1px 7px;">0</span></button>
+    </nav>
+
+    <!-- TAB 1: VERBAL -->
+    <section id="panel-verbal" class="stack-md">
+      <div class="row-between">
+        <div id="verbal-pills" class="pill-strip"></div>
+        <span id="verbal-progress-text" class="text-xs text-muted">지문 1 / 4</span>
+      </div>
+
+      <div class="card stack-lg">
+        <div class="row-between" style="align-items: flex-start;">
+          <div>
+            <span id="v-category" class="badge tint-primary text-primary"></span>
+            <h2 id="v-title"></h2>
+          </div>
+          <button id="v-reset-btn" class="btn text-xs">이 지문 다시 풀기</button>
+        </div>
+
+        <div class="stack-md">
+          <div class="row-between">
+            <h3>STEP 1 · 문장별 구조 역할 태그 붙이기</h3>
+            <span class="text-xs text-muted">접속어·표지에 집중해 역할을 고르세요</span>
+          </div>
+          <div id="v-sentences" class="stack-md"></div>
+        </div>
+
+        <div class="divider-top stack-md">
+          <div class="row-between">
+            <h3>STEP 2 · 리트 단골 선지 함정 O/X 감별</h3>
+            <span class="text-xs text-muted">일치하면 O, 함정이 있으면 X</span>
+          </div>
+          <div id="v-ox-list" class="stack-md"></div>
+        </div>
+
+        <div class="row-between">
+          <button id="v-prev" class="btn">← 이전 지문</button>
+          <button id="v-next" class="btn btn-primary">다음 지문 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LOGIC -->
+    <section id="panel-logic" class="stack-md hidden">
+      <div class="row-between">
+        <div id="logic-filters" class="pill-strip"></div>
+        <span id="logic-counter" class="text-xs text-muted">문제 1 / 8</span>
+      </div>
+
+      <div class="card stack-md">
+        <div class="row-between">
+          <div class="row">
+            <span id="l-tag" class="badge tint-primary text-primary"></span>
+            <span id="l-diff" class="badge text-muted" style="background:var(--content);"></span>
+          </div>
+          <button id="l-hint-btn" class="btn btn-warning text-xs">공식 힌트 보기</button>
+        </div>
+
+        <div class="sub-box text-sm" id="l-premise" style="white-space: pre-line;"></div>
+
+        <div id="l-hint-box" class="sub-box tint-warning text-xs hidden">
+          <div class="font-bold text-warning" style="margin-bottom:4px;">💡 인강 핵심 공식 힌트</div>
+          <div id="l-hint-text"></div>
+        </div>
+
+        <h3 id="l-question"></h3>
+        <div id="l-choices" class="stack-sm"></div>
+        <div id="l-feedback" class="sub-box text-sm hidden" style="white-space: pre-line;"></div>
+
+        <div class="divider-top row-between">
+          <button id="l-prev" class="btn">← 이전 문제</button>
+          <button id="l-next" class="btn btn-primary">다음 문제 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REVIEW -->
+    <section id="panel-review" class="stack-md hidden">
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <h2>생산적 미루기 역전 · 집안일 보상 티켓</h2>
+            <p class="text-xs text-muted" style="margin-top:2px;">도망치던 집안일을 '3문제 복습 완료 보상'으로 바꿔보세요</p>
+          </div>
+          <span id="chore-status-pill" class="badge text-muted" style="background:var(--content);">잠금</span>
+        </div>
+
+        <div class="chore-grid">
+          <button data-chore="설거지 15분 컷" class="chore-btn">
+            <div class="font-bold text-sm">🫧 설거지 15분 컷</div>
+            <div class="text-xs text-muted" style="margin-top:3px;">손만 움직이며 방금 배운 개념 되새기기</div>
+          </button>
+          <button data-chore="빨래 개기 15분" class="chore-btn">
+            <div class="font-bold text-sm">🧺 빨래 개기 15분</div>
+            <div class="text-xs text-muted" style="margin-top:3px;">뇌 휴식 + 시야 깔끔해지는 보상</div>
+          </button>
+          <button data-chore="책상·방 10분 정리" class="chore-btn">
+            <div class="font-bold text-sm">✨ 책상·방 10분 정리</div>
+            <div class="text-xs text-muted" style="margin-top:3px;">다음 공부 세션 바로 앉기 쉽게 세팅</div>
+          </button>
+        </div>
+
+        <div id="chore-message" class="sub-box text-xs font-semibold hidden"></div>
+      </div>
+
+      <div class="card stack-md">
+        <div>
+          <h2>오늘 들은 인강 · 1줄 뇌 굳히기 메모</h2>
+          <p class="text-xs text-muted" style="margin-top:2px;">예: "필요조건은 화살표 받는 쪽(~하려면)", "단서 조항 '다만' 먼저 표시하기"</p>
+        </div>
+        <div class="input-row">
+          <select id="memo-subject">
+            <option value="언어이해">언어이해</option>
+            <option value="추리논증">추리논증</option>
+            <option value="루틴/메모">루틴/메모</option>
+          </select>
+          <input id="memo-input" type="text" placeholder="방금 인강에서 건진 핵심 1줄을 적어두세요..." />
+          <button id="memo-save" class="btn btn-primary">저장</button>
+        </div>
+        <div id="memo-list" class="stack-sm"></div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="row-between">
+          <div>
+            <h2>자동 수집 오답노트</h2>
+            <p class="text-xs text-muted" style="margin-top:2px;">틀린 문제와 함정 패턴이 자동으로 모입니다</p>
+          </div>
+          <button id="clear-wrongs" class="btn text-xs">오답 비우기</button>
+        </div>
+        <div id="wrong-list" class="stack-sm"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== THEME ====================
+    const THEME_KEY = 'leet_warmup_theme';
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️ 라이트' : '🌙 다크';
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!saved) {
+        saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      applyTheme(saved);
+    })();
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // ==================== DATA ====================
+    const ROLE_OPTIONS = [
+      '통념/기존 견해',
+      '반론/문제 제기',
+      '핵심 주장',
+      '근거/예시/한계'
+    ];
+
+    const VERBAL_PASSAGES = [
+      {
+        id: 'v1',
+        category: '법철학 · 규칙과 원리',
+        title: '드워킨의 법 원리와 어려운 사안',
+        sentences: [
+          {
+            text: '전통적 법실증주의는 법을 규칙의 체계로 보아, 법관은 정해진 규칙에 사안을 기계적으로 적용하면 된다고 주장한다.',
+            role: '통념/기존 견해',
+            clue: '"전통적 ~는 ... 주장한다" → 뒤에서 비판받기 위해 먼저 제시되는 기존 입장이에요.'
+          },
+          {
+            text: '그러나 새로운 유형의 분쟁처럼 명문 규칙이 충돌하거나 공백이 생기는 "어려운 사안"에서는 이러한 설명이 한계에 부딪힌다.',
+            role: '반론/문제 제기',
+            clue: '"그러나", "한계에 부딪힌다" → 기존 견해의 약점을 찌르며 논의 방향을 꺾는 전환 신호예요.'
+          },
+          {
+            text: '드워킨은 법이 규칙뿐만 아니라 도덕적 무게를 지닌 "원리"를 포함하며, 법관은 원리들 사이의 비중을 저울질해 최선의 해석을 찾아야 한다고 본다.',
+            role: '핵심 주장',
+            clue: '"~뿐만 아니라 ... 본다" → 문제 제기에 대한 대안이자 이 문단의 핵심 테제예요.'
+          },
+          {
+            text: '규칙은 "전부 아니면 전무" 방식으로 적용되지만, 원리는 사안에 따라 다른 원리에 양보하면서도 여전히 법체계 안에 효력을 유지하기 때문이다.',
+            role: '근거/예시/한계',
+            clue: '"~기 때문이다" → 앞선 핵심 주장을 뒷받침하는 논리적 근거(규칙과 원리의 속성 비교)예요.'
+          }
+        ],
+        ox: [
+          {
+            id: 'v1-ox1',
+            stmt: '드워킨에 따르면 법 원리는 다른 원리와의 충돌에서 밀릴 경우 법체계에서 효력을 완전히 상실한다.',
+            answer: false,
+            trap: '#규칙-원리 개념 치환',
+            explain: '지문 4문장에서 원리는 다른 원리에 양보하면서도 "여전히 법체계 안에 효력을 유지"한다고 명시했습니다. 전부 아니면 전무로 작동하는 것은 "규칙"입니다.'
+          },
+          {
+            id: 'v1-ox2',
+            stmt: '전통적 법실증주의는 명문 규칙이 비어 있는 어려운 사안을 설명하는 데 한계가 있다는 지적을 받는다.',
+            answer: true,
+            trap: '#내용 일치 정답',
+            explain: '지문 2문장의 "명문 규칙이 충돌하거나 공백이 생기는 어려운 사안에서는 이러한 설명이 한계에 부딪힌다"와 정확히 일치합니다.'
+          }
+        ]
+      },
+      {
+        id: 'v2',
+        category: '과학철학 · 반증주의',
+        title: '핵심 이론과 보조가설의 보호대',
+        sentences: [
+          {
+            text: '초기 반증주의는 실험 결과가 이론의 예측과 단 한 번이라도 어긋나면 그 이론은 즉시 폐기되어야 한다고 보았다.',
+            role: '통념/기존 견해',
+            clue: '"초기 ~는 ... 보았다" → 학설의 출발점이자 곧 수정·비판될 기존 이론이에요.'
+          },
+          {
+            text: '하지만 실제 과학사에서는 관찰과 어긋나는 현상이 나타나도 과학자들이 핵심 이론을 곧바로 버리지 않는 경우가 많다.',
+            role: '반론/문제 제기',
+            clue: '"하지만 실제 ~에서는" → 이론과 실제 사이의 괴리를 짚는 반론 표지예요.'
+          },
+          {
+            text: '이는 어떤 가설도 단독으로 시험되지 않으며, 관측 장비의 정확성 같은 수많은 "보조가설"과 묶여 함께 검증되기 때문이다.',
+            role: '핵심 주장',
+            clue: '"이는 ~기 때문이다" → 앞선 현상의 원인을 설명하는 지문의 핵심 원리(총체주의/보조가설)예요.'
+          },
+          {
+            text: '실제로 천왕성의 궤도가 뉴턴 역학의 예측과 어긋났을 때, 과학자들은 뉴턴 역학을 폐기하는 대신 보이지 않는 행성(해왕성)이 존재한다는 보조가설을 수정했다.',
+            role: '근거/예시/한계',
+            clue: '"실제로 ~했을 때" → 추상적 주장을 구체적 과학사 사례로 입증하는 예시 문장이에요.'
+          }
+        ],
+        ox: [
+          {
+            id: 'v2-ox1',
+            stmt: '실제 과학자들은 실험 결과가 예측과 다르면 언제나 핵심 이론보다 보조가설을 먼저 폐기한다.',
+            answer: false,
+            trap: '#범위 과장 (언제나/반드시)',
+            explain: '지문은 "곧바로 버리지 않는 경우가 많다"고 서술했을 뿐, "언제나" 보조가설을 먼저 폐기한다고 단정하지 않았습니다. 리트 언어이해 최빈출 함정!'
+          },
+          {
+            id: 'v2-ox2',
+            stmt: '해왕성 발견 사례는 예측 실패가 발생해도 보조가설을 수정함으로써 핵심 이론이 유지될 수 있음을 보여준다.',
+            answer: true,
+            trap: '#사례-주장 연결 정답',
+            explain: '뉴턴 역학(핵심 이론)을 유지하고 보이지 않는 행성의 존재(보조가설)를 수정한 4문장의 요지와 정확히 일치합니다.'
+          }
+        ]
+      },
+      {
+        id: 'v3',
+        category: '행동경제학 · 넛지 정책',
+        title: '선택 설계와 자유주의적 개입주의',
+        sentences: [
+          {
+            text: '전통 경제학은 인간이 충분한 정보만 주어지면 언제나 자신에게 가장 유리한 합리적 선택을 내린다고 가정해 왔다.',
+            role: '통념/기존 견해',
+            clue: '"전통 ~은 ... 가정해 왔다" → 뒤이어 반박될 전형적인 기존 전제예요.'
+          },
+          {
+            text: '그러나 현실의 개인은 선택지가 복잡할수록 결정을 미루거나 기존 상태(디폴트)를 그대로 따르는 인지적 편향을 보인다.',
+            role: '반론/문제 제기',
+            clue: '"그러나 현실의 개인은" → 합리적 인간 가정이 현실과 어긋남을 지적해요.'
+          },
+          {
+            text: '이에 행동경제학은 강제나 금지 없이 선택의 설계 방식을 바꾸어 더 나은 결정을 유도하는 "넛지(Nudge)" 정책을 제안한다.',
+            role: '핵심 주장',
+            clue: '"이에 ~은 ... 제안한다" → 문제 진단에 대한 해결책이자 핵심 개념 정의예요.'
+          },
+          {
+            text: '다만 넛지가 설계자의 의도를 은밀하게 주입하는 수단으로 악용될 수 있으므로, 선택을 거부할 자유(옵트아웃)가 쉽게 보장되어야 한다는 지적이 뒤따른다.',
+            role: '근거/예시/한계',
+            clue: '"다만 ~할 수 있으므로" → 핵심 주장에 대한 한계·유의점을 덧붙이는 단서 문장이에요.'
+          }
+        ],
+        ox: [
+          {
+            id: 'v3-ox1',
+            stmt: '넛지 정책은 개인의 인지적 편향을 교정하기 위해 비합리적인 선택지를 법적으로 금지하는 방식을 취한다.',
+            answer: false,
+            trap: '#정반대 서술 (강제/금지 여부)',
+            explain: '지문 3문장에서 넛지는 "강제나 금지 없이" 선택 설계를 바꾸어 유도하는 정책이라고 명확히 못 박았습니다.'
+          },
+          {
+            id: 'v3-ox2',
+            stmt: '넛지가 설계자의 의도를 은밀히 주입하는 도구로 악용되는 것을 막기 위해 선택 거부권이 쉽게 보장되어야 한다.',
+            answer: true,
+            trap: '#유의점 일치 정답',
+            explain: '지문 4문장의 "악용될 수 있으므로, 선택을 거부할 자유(옵트아웃)가 쉽게 보장되어야 한다"와 일치합니다.'
+          }
+        ]
+      },
+      {
+        id: 'v4',
+        category: '인지심리학 · 기억과 정체성',
+        title: '재구성되는 기억과 서사적 자아',
+        sentences: [
+          {
+            text: '흔히 인간의 기억은 과거 사건을 카메라처럼 그대로 저장했다가 필요할 때 꺼내 보는 객관적 기록 장치로 여겨진다.',
+            role: '통념/기존 견해',
+            clue: '"흔히 ~로 여겨진다" → 일상적 통념을 제시하는 리트 단골 도입부예요.'
+          },
+          {
+            text: '반면에 인지심리학 연구들은 기억이 회상되는 시점의 감정과 현재의 관점에 따라 끊임없이 재구성된다는 점을 밝혀냈다.',
+            role: '반론/문제 제기',
+            clue: '"반면에 ~연구들은" → 카메라 비유(통념)를 뒤집는 대조 표지예요.'
+          },
+          {
+            text: '따라서 개인의 정체성은 고정된 과거 사실의 총합이 아니라, 현재의 시선에서 과거를 의미 있게 엮어내는 "서사적 구성물"에 가깝다.',
+            role: '핵심 주장',
+            clue: '"따라서 ~이 아니라 ...에 가깝다" → A가 아니라 B 구조로 필자의 핵심 결론을 못 박아요.'
+          },
+          {
+            text: '이러한 관점은 기억의 왜곡을 단순한 결함이 아니라, 변화하는 환경 속에서 자아의 일관성을 유지하려는 적응적 작용으로 이해하게 해준다.',
+            role: '근거/예시/한계',
+            clue: '"이러한 관점은 ~이해하게 해준다" → 핵심 주장이 갖는 의의와 함의를 확장 정리하는 문장이에요.'
+          }
+        ],
+        ox: [
+          {
+            id: 'v4-ox1',
+            stmt: '인지심리학의 관점에서 기억의 왜곡은 자아의 일관성을 해치는 치명적 결함으로만 평가된다.',
+            answer: false,
+            trap: '#단정 표현 (~로만) + 정반대',
+            explain: '지문 4문장은 기억의 왜곡을 "단순한 결함이 아니라, 자아의 일관성을 유지하려는 적응적 작용"으로 본다고 설명했습니다.'
+          },
+          {
+            id: 'v4-ox2',
+            stmt: '기억은 회상 당시의 현재 관점에 따라 재구성되며, 개인의 정체성 역시 고정된 사실의 총합이 아닌 서사적 구성물에 가깝다.',
+            answer: true,
+            trap: '#핵심 논지 일치 정답',
+            explain: '지문 2문장과 3문장의 핵심 내용을 정확히 결합한 옳은 선지입니다.'
+          }
+        ]
+      }
+    ];
+
+    const LOGIC_QUESTIONS = [
+      {
+        id: 'l1',
+        cat: '명제·대우',
+        diff: '기초 필수',
+        premise: '“계약이 유효하게 성립하려면 당사자에게 의사능력이 있어야 한다.”',
+        hint: '“P하려면 Q가 있어야 한다” = P → Q (필요조건 화살표 방향 주의!). 원명제가 참이면 반드시 참인 것은 대우(~Q → ~P)입니다.',
+        question: '위 진술이 참일 때, 반드시 참인 것은?',
+        choices: [
+          '당사자에게 의사능력이 있으면 계약은 유효하게 성립한다.',
+          '당사자에게 의사능력이 없으면 계약은 유효하게 성립하지 않는다.',
+          '계약이 유효하게 성립하지 않았으면 당사자에게 의사능력이 없다.',
+          '의사능력이 있는 당사자 중 일부는 계약을 유효하게 성립시킨다.'
+        ],
+        answer: 1,
+        explain: '원명제는 [계약 유효(P) → 의사능력 있음(Q)]입니다.\n• 1번(Q→P): 역(거짓 가능)\n• 2번(~Q→~P): 대우이므로 반드시 참! ✅\n• 3번(~P→~Q): 이(거짓 가능)\n• 4번: 조건문만으로 실제 존재(일부)를 추론할 수 없습니다.'
+      },
+      {
+        id: 'l2',
+        cat: '명제·대우',
+        diff: '기초 필수',
+        premise: '“이 스터디의 모든 구성원은 언어이해 기출을 완독했다.”',
+        hint: '전칭명제 “모든 X는 P이다”의 모순(부정)은 “모든 X는 ~P이다”가 아니라 “적어도 한 명의 X는 ~P이다”입니다!',
+        question: '위 명제의 정확한 부정(모순 명제)은?',
+        choices: [
+          '이 스터디의 모든 구성원은 언어이해 기출을 완독하지 못했다.',
+          '이 스터디의 구성원 중 적어도 한 명은 언어이해 기출을 완독하지 못했다.',
+          '이 스터디의 구성원 중 일부는 언어이해 기출을 완독했다.',
+          '언어이해 기출을 완독하지 못한 사람은 이 스터디의 구성원이 아니다.'
+        ],
+        answer: 1,
+        explain: '“모든(∀)”을 부정하면 “어떤/적어도 하나(∃) ~아니다”가 됩니다.\n1번(“모든 구성원이 완독 못함”)은 반대 명제일 뿐, 1명만 못 읽어도 원명제는 거짓이 되므로 정확한 부정은 2번입니다.'
+      },
+      {
+        id: 'l3',
+        cat: '필요·충분',
+        diff: '기초 필수',
+        premise: '• A는 B이기 위한 충분조건이다.\n• C는 B이기 위한 필요조건이다.',
+        hint: '충분조건은 화살표 출발(A → B), 필요조건은 화살표 도착(B → C)! 두 화살표를 잇고 대우를 취해보세요.',
+        question: '위 두 조건이 모두 참일 때, 반드시 참인 것은?',
+        choices: [
+          'C이면 A이다.',
+          'B가 아니면 C가 아니다.',
+          'C가 아니면 A가 아니다.',
+          'A는 C이기 위한 필요조건이다.'
+        ],
+        answer: 2,
+        explain: '화살표를 연결하면 [A → B → C], 즉 [A → C]가 도출됩니다.\n그 대우는 [~C → ~A](C가 아니면 A가 아니다)이므로 3번이 반드시 참입니다. 참고로 A는 C의 충분조건(4번 오답)입니다.'
+      },
+      {
+        id: 'l4',
+        cat: '필요·충분',
+        diff: '단골 함정',
+        premise: '“사전 신청을 마친 사람만 모의고사 시험장에 입장할 수 있다.”',
+        hint: '“P만 Q할 수 있다”는 [P → Q]가 아니라 [Q → P](입장 → 사전 신청)입니다! 리트 입문생이 가장 많이 낚이는 표현이에요.',
+        question: '위 규칙이 지켜졌을 때, 반드시 참인 것은?',
+        choices: [
+          '갑이 사전 신청을 마쳤다면 갑은 시험장에 입장할 수 있다.',
+          '을이 시험장에 입장하지 못했다면 을은 사전 신청을 마치지 않았다.',
+          '병이 시험장에 입장했다면 병은 사전 신청을 마쳤다.',
+          '사전 신청을 마친 사람 중 일부는 시험장에 입장했다.'
+        ],
+        answer: 2,
+        explain: '“~만” 앞의 조건(사전 신청)은 필요조건(화살표 받는 쪽)입니다.\n따라서 [시험장 입장 → 사전 신청 완료]가 성립하며, 3번이 정확히 일치합니다. 1번은 사전 신청만 하면 무조건 입장한다는 역 함정!'
+      },
+      {
+        id: 'l5',
+        cat: '법조문 요건',
+        diff: '추리 입문',
+        premise: '제10조 ① 미성년자가 법률행위를 함에는 법정대리인의 동의를 얻어야 한다. 다만, 단순히 권리만을 얻거나 의무만을 면하는 행위는 그러하지 아니하다.\n② 제1항의 규정에 위반한 행위는 취소할 수 있다.\n\n[사례] 17세 미성년자 갑은 법정대리인의 동의 없이, 삼촌 을로부터 아무런 조건이나 부담 없이 노트북 1대를 증여받기로 계약했다.',
+        hint: '법조문 문제는 무조건 “다만(단서)”부터 체크하세요! 사례가 단서에 해당하면 원칙(동의 의무)의 적용을 받지 않습니다.',
+        question: '제10조만을 근거로 할 때, 가장 적절한 판단은?',
+        choices: [
+          '법정대리인의 동의가 없었으므로 제10조 제2항에 따라 취소할 수 있다.',
+          '단순히 권리만을 얻는 행위에 해당하므로 동의가 없어도 제10조 제2항으로 취소할 수 없다.',
+          '노트북은 고가이므로 법정대리인의 사후 추인이 있어야만 유효하다.',
+          '제10조 제1항에 위반되어 처음부터 당연히 무효가 된다.'
+        ],
+        answer: 1,
+        explain: '부담 없는 증여를 받는 행위는 “단순히 권리만을 얻는 행위”이므로 제1항 단서에 해당합니다.\n따라서 동의가 필요 없고 제1항 위반이 아니므로 제2항의 취소 대상이 되지 않습니다. (3번은 조문에 없는 상식 개입 함정!)'
+      },
+      {
+        id: 'l6',
+        cat: '법조문 요건',
+        diff: '추리 입문',
+        premise: '제5조(장학금 지급 제한) 다음 각 호의 어느 하나에 해당하는 학생에게는 장학금을 지급하지 아니한다.\n1. 직전 학기 평점이 3.0 미만인 자\n2. 직전 학기 이수 학점이 12학점 미만이고, 동시에 출석률이 80% 미만인 자\n\n[사례] 학생 정은 직전 학기 평점 3.4, 이수 학점 10학점, 출석률 90%였다.',
+        hint: '“어느 하나” = OR(1호 또는 2호), “동시에” = AND(둘 다 충족)! 접속사 2단계만 정확히 분리하면 10초 컷!',
+        question: '제5조만을 근거로 할 때, 정에 대한 판단으로 옳은 것은?',
+        choices: [
+          '이수 학점이 12학점 미만이므로 제2호에 해당하여 장학금 지급이 제한된다.',
+          '평점이 3.0 이상이고 출석률이 80% 이상이므로 제5조의 어느 호에도 해당하지 않는다.',
+          '제1호와 제2호 모두에 해당해야 지급이 제한되므로 지급이 제한되지 않는다.',
+          '이수 학점이 부족하면 평점이 3.5 이상이어야 지급 제한을 면할 수 있다.'
+        ],
+        answer: 1,
+        explain: '• 제1호: 평점 3.4 ≥ 3.0 (미해당)\n• 제2호: 10학점 < 12학점(O) AND 출석률 90% < 80%(X) → 동시 요건 불충족(미해당)\n따라서 2번이 정답! 3번은 결론은 맞지만 “어느 하나(OR)”를 “모두(AND)”로 잘못 해석한 단골 함정입니다.'
+      },
+      {
+        id: 'l7',
+        cat: '미니 논리퀴즈',
+        diff: '30초 게임',
+        premise: '갑, 을, 병 3명 중 딱 1명만 스터디룸 예약자이고, 아래 3개의 진술 중 단 1개만 참이다.\n\n• 갑: “내가 예약자야.”\n• 을: “나는 예약자가 아니야.”\n• 병: “갑은 예약자가 아니야.”',
+        hint: '진위 퀴즈 1단계: 서로 정반대(모순)를 말하는 2명을 찾으세요! 그 둘 중 반드시 1명이 참이므로 나머지 1명은 무조건 거짓이 됩니다.',
+        question: '스터디룸 예약자는 누구인가?',
+        choices: [
+          '갑 (참을 말한 사람: 갑)',
+          '을 (참을 말한 사람: 병)',
+          '병 (참을 말한 사람: 을)',
+          '조건이 부족해 알 수 없다'
+        ],
+        answer: 1,
+        explain: '갑(“갑=O”)과 병(“갑=X”)은 모순 쌍이므로 둘 중 정확히 1명이 참입니다.\n전체에서 참은 단 1개뿐이므로, 나머지 을(“나는 예약자가 아니다”)은 반드시 거짓!\n따라서 을이 예약자이고, 갑(거짓)·을(거짓)·병(참)으로 조건이 완벽히 맞습니다.'
+      },
+      {
+        id: 'l8',
+        cat: '미니 논리퀴즈',
+        diff: '30초 게임',
+        premise: '갑, 을, 병, 정 4명이 1번부터 4번까지 순서대로 발표한다.\n\n• 조건 1: 갑은 을보다 먼저 발표한다. (갑 < 을)\n• 조건 2: 병은 1번도 아니고 4번도 아니다.\n• 조건 3: 정은 갑 바로 다음 순서로 발표한다. (갑-정 붙어 있음)',
+        hint: '[갑-정] 덩어리를 (1,2), (2,3), (3,4)에 넣어보고 조건 1(갑<을)과 조건 2(병은 2 또는 3번)를 대입하면 딱 1가지만 남아요!',
+        question: '3번째로 발표하는 사람은 누구인가?',
+        choices: ['갑', '을', '병', '정'],
+        answer: 2,
+        explain: '[갑-정] 덩어리 배치 검증:\n• (3,4) → 을이 갑보다 뒤에 올 수 없어 불가\n• (2,3) → 병이 들어갈 2·3번이 모두 차서 불가\n• (1,2) → 남은 3·4번에 병(2,3번만 가능)=3번, 을=4번 확정!\n순서는 [1:갑 - 2:정 - 3:병 - 4:을]이므로 3번째는 병입니다.'
+      }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'leet_warmup_lab_mobile_v1';
+    let state = loadState();
+    let currentTab = 'verbal';
+    let verbalIdx = 0;
+    let logicFilter = '전체';
+    let logicFilteredIdx = 0;
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        correct: 0,
+        wrong: 0,
+        streak: 0,
+        completedIds: [],
+        verbalRoleAnswers: {},
+        verbalOxAnswers: {},
+        logicAnswers: {},
+        wrongNotes: [],
+        memos: [],
+        choreClaimed: null
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderHeaderStats();
+    }
+
+    function recordAttempt(uniqueId, isCorrect, noteObj) {
+      if (!state.completedIds.includes(uniqueId)) {
+        state.completedIds.push(uniqueId);
+        if (isCorrect) { state.correct += 1; state.streak += 1; }
+        else { state.wrong += 1; state.streak = 0; }
+      }
+      if (!isCorrect && noteObj && !state.wrongNotes.some(n => n.id === uniqueId)) {
+        state.wrongNotes.unshift({ id: uniqueId, ...noteObj });
+      }
+      saveState();
+      renderReviewTab();
+    }
+
+    // ==================== TIMER ====================
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    document.getElementById('timer-toggle').addEventListener('click', () => {
+      const btn = document.getElementById('timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '계속';
+      } else {
+        if (timerSeconds === 0) timerSeconds = 300;
+        btn.textContent = '일시정지';
+        timerInterval = setInterval(() => {
+          timerSeconds = Math.max(0, timerSeconds - 1);
+          updateTimerUI();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '완료!';
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timer-reset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 300;
+      document.getElementById('timer-toggle').textContent = '시작';
+      updateTimerUI();
+    });
+
+    // ==================== HEADER STATS ====================
+    function renderHeaderStats() {
+      const done = state.completedIds.length;
+      const pct = Math.min(100, Math.round((done / 3) * 100));
+      document.getElementById('reward-bar').style.width = `${pct}%`;
+      document.getElementById('streak-badge').textContent = `연속 정답 ${state.streak}콤보`;
+      document.getElementById('score-summary').textContent = `정답 ${state.correct} · 오답 ${state.wrong}`;
+      document.getElementById('wrong-count-pill').textContent = String(state.wrongNotes.length);
+
+      const rewardLabel = document.getElementById('reward-label');
+      if (done >= 3) {
+        rewardLabel.innerHTML = `<strong class="text-success">미션 달성! (${done}개 완료)</strong> · 3번 탭에서 죄책감 없는 15분 집안일 보상을 해금하세요`;
+      } else {
+        rewardLabel.innerHTML = `오늘 복습 미션: <strong style="color:var(--fg)">${done} / 3</strong> 완료 시 '죄책감 없는 15분 집안일 타임' 해금`;
+      }
+    }
+
+    // ==================== TABS ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+        document.getElementById('panel-verbal').classList.toggle('hidden', currentTab !== 'verbal');
+        document.getElementById('panel-logic').classList.toggle('hidden', currentTab !== 'logic');
+        document.getElementById('panel-review').classList.toggle('hidden', currentTab !== 'review');
+        if (currentTab === 'review') renderReviewTab();
+      });
+    });
+
+    // ==================== TAB 1: VERBAL ====================
+    function renderVerbal() {
+      const p = VERBAL_PASSAGES[verbalIdx];
+      document.getElementById('verbal-progress-text').textContent = `지문 ${verbalIdx + 1} / ${VERBAL_PASSAGES.length}`;
+      document.getElementById('v-category').textContent = p.category;
+      document.getElementById('v-title').textContent = p.title;
+
+      const pillsEl = document.getElementById('verbal-pills');
+      pillsEl.innerHTML = '';
+      VERBAL_PASSAGES.forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.className = `pill ${i === verbalIdx ? 'active' : ''}`;
+        btn.textContent = `지문 ${i + 1}`;
+        btn.addEventListener('click', () => { verbalIdx = i; renderVerbal(); });
+        pillsEl.appendChild(btn);
+      });
+
+      const sentContainer = document.getElementById('v-sentences');
+      sentContainer.innerHTML = '';
+      p.sentences.forEach((s, sIdx) => {
+        const key = `${p.id}-s${sIdx}`;
+        const picked = state.verbalRoleAnswers[key];
+        const isCorrect = picked === s.role;
+
+        const card = document.createElement('div');
+        card.className = `sub-box ${picked ? (isCorrect ? 'tint-success' : 'tint-error') : ''}`;
+
+        const top = document.createElement('div');
+        top.style.display = 'flex';
+        top.style.gap = '10px';
+        top.style.alignItems = 'flex-start';
+        top.innerHTML = `<span class="num-chip mono">${sIdx + 1}</span><p class="text-sm">${s.text}</p>`;
+        card.appendChild(top);
+
+        const roleRow = document.createElement('div');
+        roleRow.className = 'role-chips';
+        ROLE_OPTIONS.forEach(role => {
+          const rBtn = document.createElement('button');
+          let cls = 'role-chip';
+          if (picked === role && isCorrect) cls += ' right';
+          else if (picked === role && !isCorrect) cls += ' wrong';
+          else if (picked && role === s.role) cls += ' hint-right';
+          rBtn.className = cls;
+          rBtn.textContent = role;
+          rBtn.addEventListener('click', () => {
+            state.verbalRoleAnswers[key] = role;
+            recordAttempt(key, role === s.role, {
+              subject: '언어이해 · 구조화',
+              title: `${p.title} (${sIdx + 1}문장)`,
+              detail: `내 선택: ${role} → 정답: ${s.role} (${s.clue})`
+            });
+            renderVerbal();
+          });
+          roleRow.appendChild(rBtn);
+        });
+        card.appendChild(roleRow);
+
+        if (picked) {
+          const fb = document.createElement('div');
+          fb.className = `text-xs ${isCorrect ? 'text-success' : 'text-error'}`;
+          fb.style.marginTop = '8px';
+          fb.textContent = (isCorrect ? '정답! ' : `아쉬워요(정답: ${s.role}). `) + s.clue;
+          card.appendChild(fb);
+        }
+        sentContainer.appendChild(card);
+      });
+
+      const oxContainer = document.getElementById('v-ox-list');
+      oxContainer.innerHTML = '';
+      p.ox.forEach((q, qIdx) => {
+        const picked = state.verbalOxAnswers[q.id];
+        const answered = typeof picked === 'boolean';
+        const isCorrect = answered && picked === q.answer;
+
+        const box = document.createElement('div');
+        box.className = `sub-box stack-sm ${answered ? (isCorrect ? 'tint-success' : 'tint-error') : ''}`;
+        box.innerHTML = `
+          <div class="row-between" style="align-items: flex-start;">
+            <p class="text-sm" style="flex:1; min-width:200px;"><strong>Q${qIdx + 1}.</strong> ${q.stmt}</p>
+            <div class="row" style="gap:6px; flex-shrink:0;">
+              <button data-val="true" class="ox-btn ${answered && picked === true ? (isCorrect ? 'right' : 'wrong') : ''}">O 일치</button>
+              <button data-val="false" class="ox-btn ${answered && picked === false ? (isCorrect ? 'right' : 'wrong') : ''}">X 함정</button>
+            </div>
+          </div>
+        `;
+        box.querySelectorAll('.ox-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.val === 'true';
+            state.verbalOxAnswers[q.id] = val;
+            recordAttempt(q.id, val === q.answer, {
+              subject: `언어이해 · ${q.trap}`,
+              title: q.stmt,
+              detail: `정답: ${q.answer ? 'O' : 'X'} — ${q.explain}`
+            });
+            renderVerbal();
+          });
+        });
+
+        if (answered) {
+          const fb = document.createElement('div');
+          fb.className = 'text-xs divider-top';
+          fb.style.paddingTop = '8px';
+          fb.innerHTML = `<strong class="${isCorrect ? 'text-success' : 'text-error'}">${isCorrect ? '정답!' : '오답!'} [${q.trap}]</strong> ${q.explain}`;
+          box.appendChild(fb);
+        }
+        oxContainer.appendChild(box);
+      });
+    }
+
+    document.getElementById('v-reset-btn').addEventListener('click', () => {
+      const p = VERBAL_PASSAGES[verbalIdx];
+      p.sentences.forEach((_, idx) => delete state.verbalRoleAnswers[`${p.id}-s${idx}`]);
+      p.ox.forEach(q => delete state.verbalOxAnswers[q.id]);
+      saveState();
+      renderVerbal();
+    });
+    document.getElementById('v-prev').addEventListener('click', () => {
+      verbalIdx = (verbalIdx - 1 + VERBAL_PASSAGES.length) % VERBAL_PASSAGES.length;
+      renderVerbal();
+    });
+    document.getElementById('v-next').addEventListener('click', () => {
+      verbalIdx = (verbalIdx + 1) % VERBAL_PASSAGES.length;
+      renderVerbal();
+    });
+
+    // ==================== TAB 2: LOGIC ====================
+    const LOGIC_CATS = ['전체', '명제·대우', '필요·충분', '법조문 요건', '미니 논리퀴즈'];
+
+    function getFilteredLogic() {
+      return logicFilter === '전체' ? LOGIC_QUESTIONS : LOGIC_QUESTIONS.filter(q => q.cat === logicFilter);
+    }
+
+    function renderLogic() {
+      const filtersEl = document.getElementById('logic-filters');
+      filtersEl.innerHTML = '';
+      LOGIC_CATS.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `pill ${cat === logicFilter ? 'active' : ''}`;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          logicFilter = cat;
+          logicFilteredIdx = 0;
+          renderLogic();
+        });
+        filtersEl.appendChild(btn);
+      });
+
+      const list = getFilteredLogic();
+      if (logicFilteredIdx >= list.length) logicFilteredIdx = 0;
+      const q = list[logicFilteredIdx];
+
+      document.getElementById('logic-counter').textContent = `문제 ${logicFilteredIdx + 1} / ${list.length}`;
+      document.getElementById('l-tag').textContent = q.cat;
+      document.getElementById('l-diff').textContent = q.diff;
+      document.getElementById('l-premise').textContent = q.premise;
+      document.getElementById('l-question').textContent = q.question;
+      document.getElementById('l-hint-text').textContent = q.hint;
+      document.getElementById('l-hint-box').classList.add('hidden');
+      document.getElementById('l-hint-btn').textContent = '공식 힌트 보기';
+
+      const picked = state.logicAnswers[q.id];
+      const answered = typeof picked === 'number';
+      const choicesEl = document.getElementById('l-choices');
+      choicesEl.innerHTML = '';
+
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement('button');
+        let cls = 'choice-btn';
+        if (answered) {
+          if (idx === q.answer) cls += ' tint-success font-semibold';
+          else if (picked === idx) cls += ' tint-error';
+          else cls += ' dim';
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="num-chip mono">${idx + 1}</span><span>${choiceText}</span>`;
+        btn.addEventListener('click', () => {
+          state.logicAnswers[q.id] = idx;
+          recordAttempt(q.id, idx === q.answer, {
+            subject: `추리논증 · ${q.cat}`,
+            title: `${q.question} (${q.premise.split('\n')[0].slice(0, 28)}...)`,
+            detail: `내 선택: ${idx + 1}번 → 정답: ${q.answer + 1}번 · ${q.explain.replace(/\n/g, ' ')}`
+          });
+          renderLogic();
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      const fbEl = document.getElementById('l-feedback');
+      if (answered) {
+        const isCorrect = picked === q.answer;
+        fbEl.className = `sub-box text-sm ${isCorrect ? 'tint-success' : 'tint-error'}`;
+        fbEl.innerHTML = `<div class="font-bold ${isCorrect ? 'text-success' : 'text-error'}" style="margin-bottom:4px;">${isCorrect ? '정확해요! 논리 규칙을 제대로 적용했어요.' : `아쉬워요! 정답은 ${q.answer + 1}번입니다.`}</div><div>${q.explain}</div>`;
+      } else {
+        fbEl.className = 'sub-box text-sm hidden';
+      }
+    }
+
+    document.getElementById('l-hint-btn').addEventListener('click', () => {
+      const box = document.getElementById('l-hint-box');
+      const hidden = box.classList.toggle('hidden');
+      document.getElementById('l-hint-btn').textContent = hidden ? '공식 힌트 보기' : '힌트 숨기기';
+    });
+    document.getElementById('l-prev').addEventListener('click', () => {
+      const list = getFilteredLogic();
+      logicFilteredIdx = (logicFilteredIdx - 1 + list.length) % list.length;
+      renderLogic();
+    });
+    document.getElementById('l-next').addEventListener('click', () => {
+      const list = getFilteredLogic();
+      logicFilteredIdx = (logicFilteredIdx + 1) % list.length;
+      renderLogic();
+    });
+
+    // ==================== TAB 3: REVIEW ====================
+    function renderReviewTab() {
+      const unlocked = state.completedIds.length >= 3;
+      const pill = document.getElementById('chore-status-pill');
+      if (unlocked) {
+        pill.textContent = '해금 완료! 보상 선택 가능';
+        pill.className = 'badge tint-success text-success';
+        pill.style.background = '';
+      } else {
+        pill.textContent = `잠금 (${3 - state.completedIds.length}문제 더 풀면 해금)`;
+        pill.className = 'badge text-muted';
+        pill.style.background = 'var(--content)';
+      }
+
+      const msgEl = document.getElementById('chore-message');
+      if (state.choreClaimed) {
+        msgEl.className = 'sub-box tint-success text-success text-xs font-semibold';
+        msgEl.textContent = `✅ [${state.choreClaimed}] 보상 티켓 사용 중! 타이머 15분 맞춰두고 홀가분하게 움직인 뒤 다음 공부로 돌아오세요.`;
+      } else {
+        msgEl.className = 'sub-box text-xs font-semibold hidden';
+      }
+
+      const memoList = document.getElementById('memo-list');
+      memoList.innerHTML = '';
+      if (state.memos.length === 0) {
+        memoList.innerHTML = '<div class="text-xs text-muted">아직 저장된 1줄 복습 메모가 없어요. 오늘 인강에서 배운 포인트 1가지만 남겨보세요!</div>';
+      } else {
+        state.memos.forEach((m, idx) => {
+          const row = document.createElement('div');
+          row.className = 'memo-row';
+          row.innerHTML = `
+            <div class="row" style="flex:1; min-width:0;">
+              <span class="badge tint-primary text-primary">${m.subject}</span>
+              <span style="word-break:break-word;">${m.text}</span>
+            </div>
+            <button data-idx="${idx}" class="btn-icon del-memo">삭제</button>
+          `;
+          row.querySelector('.del-memo').addEventListener('click', () => {
+            state.memos.splice(idx, 1);
+            saveState();
+            renderReviewTab();
+          });
+          memoList.appendChild(row);
+        });
+      }
+
+      const wrongList = document.getElementById('wrong-list');
+      wrongList.innerHTML = '';
+      if (state.wrongNotes.length === 0) {
+        wrongList.innerHTML = '<div class="text-xs text-muted">아직 수집된 오답이 없어요. 문제를 풀다 틀리면 함정 유형과 해설이 여기에 자동으로 쌓입니다.</div>';
+      } else {
+        state.wrongNotes.forEach(n => {
+          const item = document.createElement('div');
+          item.className = 'sub-box tint-error stack-sm';
+          item.style.gap = '4px';
+          item.innerHTML = `
+            <div class="text-xs font-bold text-error">${n.subject}</div>
+            <div class="text-sm font-bold">${n.title}</div>
+            <div class="text-xs">${n.detail}</div>
+          `;
+          wrongList.appendChild(item);
+        });
+      }
+    }
+
+    document.querySelectorAll('.chore-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const msgEl = document.getElementById('chore-message');
+        if (state.completedIds.length < 3) {
+          msgEl.className = 'sub-box tint-warning text-warning text-xs font-semibold';
+          msgEl.textContent = `잠깐! 아직 ${3 - state.completedIds.length}문제만 더 풀면 집안일 보상이 해금돼요. 딱 2분만 더 버텨볼까요?`;
+          return;
+        }
+        state.choreClaimed = btn.dataset.chore;
+        saveState();
+        renderReviewTab();
+      });
+    });
+
+    document.getElementById('memo-save').addEventListener('click', () => {
+      const input = document.getElementById('memo-input');
+      const subject = document.getElementById('memo-subject').value;
+      const text = input.value.trim();
+      if (!text) return;
+      state.memos.unshift({ subject, text });
+      input.value = '';
+      saveState();
+      renderReviewTab();
+    });
+
+    document.getElementById('clear-wrongs').addEventListener('click', () => {
+      state.wrongNotes = [];
+      saveState();
+      renderReviewTab();
+    });
+
+    // ==================== INIT ====================
+    updateTimerUI();
+    renderHeaderStats();
+    renderVerbal();
+    renderLogic();
+    renderReviewTab();
+  </script>
+</body>
+</html>
